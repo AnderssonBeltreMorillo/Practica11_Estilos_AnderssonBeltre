@@ -1,0 +1,101 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Practica11_Estilos_AnderssonBeltre.App">
+    <Application.Resources>
+        <ResourceDictionary>
+            <!-- ==================== COLORES TEMA CLARO ==================== -->
+            <Color x:Key="PrimaryLight">#2196F3</Color>
+            <Color x:Key="SecondaryLight">#03DAC6</Color>
+            <Color x:Key="BackgroundLight">#FFFFFF</Color>
+            <Color x:Key="SurfaceLight">#F5F5F5</Color>
+            <Color x:Key="TextLight">#000000</Color>
+            <Color x:Key="TextSecondaryLight">#666666</Color>
+
+            <!-- ==================== COLORES TEMA OSCURO ==================== -->
+            <Color x:Key="PrimaryDark">#BB86FC</Color>
+            <Color x:Key="SecondaryDark">#03DAC6</Color>
+            <Color x:Key="BackgroundDark">#121212</Color>
+            <Color x:Key="SurfaceDark">#1E1E1E</Color>
+            <Color x:Key="TextDark">#FFFFFF</Color>
+            <Color x:Key="TextSecondaryDark">#B3B3B3</Color>
+
+            <!-- ==================== VALORES NUMÉRICOS ==================== -->
+            <x:Double x:Key="TitleFontSize">24</x:Double>
+            <x:Double x:Key="SubtitleFontSize">18</x:Double>
+            <x:Double x:Key="BodyFontSize">14</x:Double>
+            <x:Double x:Key="CaptionFontSize">12</x:Double>
+            <x:Int32 x:Key="CornerRadius">10</x:Int32>
+            <Thickness x:Key="StandardPadding">15</Thickness>
+            <x:Double x:Key="StandardSpacing">10</x:Double>
+
+            <!-- ==================== ESTILOS GLOBALES ==================== -->
+            <Style x:Key="BaseLabelStyle" TargetType="Label">
+                <Setter Property="FontSize" Value="{StaticResource BodyFontSize}"/>
+                <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource TextLight}, Dark={StaticResource TextDark}}"/>
+            </Style>
+
+            <Style x:Key="TitleStyle" TargetType="Label" BasedOn="{StaticResource BaseLabelStyle}">
+                <Setter Property="FontSize" Value="{StaticResource TitleFontSize}"/>
+                <Setter Property="FontAttributes" Value="Bold"/>
+                <Setter Property="Margin" Value="0,0,0,10"/>
+            </Style>
+
+            <Style x:Key="SubtitleStyle" TargetType="Label" BasedOn="{StaticResource BaseLabelStyle}">
+                <Setter Property="FontSize" Value="{StaticResource SubtitleFontSize}"/>
+                <Setter Property="FontAttributes" Value="Bold"/>
+                <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}"/>
+            </Style>
+
+            <Style x:Key="CaptionStyle" TargetType="Label" BasedOn="{StaticResource BaseLabelStyle}">
+                <Setter Property="FontSize" Value="{StaticResource CaptionFontSize}"/>
+                <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource TextSecondaryLight}, Dark={StaticResource TextSecondaryDark}}"/>
+            </Style>
+
+            <Style x:Key="PrimaryButtonStyle" TargetType="Button">
+                <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}"/>
+                <Setter Property="TextColor" Value="White"/>
+                <Setter Property="FontSize" Value="{StaticResource SubtitleFontSize}"/>
+                <Setter Property="FontAttributes" Value="Bold"/>
+                <Setter Property="CornerRadius" Value="{StaticResource CornerRadius}"/>
+                <Setter Property="HeightRequest" Value="50"/>
+                <Setter Property="Margin" Value="0,5"/>
+            </Style>
+
+            <Style x:Key="SecondaryButtonStyle" TargetType="Button">
+                <Setter Property="BackgroundColor" Value="Transparent"/>
+                <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}"/>
+                <Setter Property="FontSize" Value="{StaticResource SubtitleFontSize}"/>
+                <Setter Property="BorderColor" Value="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}"/>
+                <Setter Property="BorderWidth" Value="2"/>
+                <Setter Property="CornerRadius" Value="{StaticResource CornerRadius}"/>
+                <Setter Property="HeightRequest" Value="50"/>
+            </Style>
+
+            <Style x:Key="StandardEntryStyle" TargetType="Entry">
+                <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource TextLight}, Dark={StaticResource TextDark}}"/>
+                <Setter Property="PlaceholderColor" Value="{AppThemeBinding Light={StaticResource TextSecondaryLight}, Dark={StaticResource TextSecondaryDark}}"/>
+                <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource SurfaceLight}, Dark={StaticResource SurfaceDark}}"/>
+                <Setter Property="FontSize" Value="{StaticResource BodyFontSize}"/>
+                <Setter Property="Margin" Value="0,5"/>
+            </Style>
+
+            <Style x:Key="CardStyle" TargetType="Frame">
+                <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource SurfaceLight}, Dark={StaticResource SurfaceDark}}"/>
+                <Setter Property="BorderColor" Value="Transparent"/>
+                <Setter Property="CornerRadius" Value="10"/>
+                <Setter Property="Padding" Value="{StaticResource StandardPadding}"/>
+                <Setter Property="Margin" Value="0,10"/>
+                <Setter Property="HasShadow" Value="True"/>
+            </Style>
+
+            <!-- ==================== BONUS: ESTILO IMPLÍCITO (SIN x:Key) ==================== -->
+            <Style TargetType="Frame">
+                <Setter Property="HasShadow" Value="True"/>
+                <Setter Property="CornerRadius" Value="15"/>
+                <Setter Property="Margin" Value="5"/>
+                <Setter Property="BorderColor" Value="Transparent"/>
+            </Style>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

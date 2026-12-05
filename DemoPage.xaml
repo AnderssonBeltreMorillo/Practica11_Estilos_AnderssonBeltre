@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Practica11_Estilos_AnderssonBeltre.DemoPage"
+             Title="Estilos Implícitos"
+             BackgroundColor="{AppThemeBinding Light={StaticResource BackgroundLight}, Dark={StaticResource BackgroundDark}}">
+
+    <StackLayout Padding="20" Spacing="15">
+        <Label Text="Estilos Implícitos"
+               Style="{StaticResource TitleStyle}"
+               HorizontalOptions="Center"/>
+
+        <!-- Estos Frame heredan CornerRadius=15, HasShadow=True y Margin=5 automáticamente -->
+        <Frame BackgroundColor="{AppThemeBinding Light={StaticResource SurfaceLight}, Dark={StaticResource SurfaceDark}}">
+            <Label Text="Frame 1 — Con estilo implícito automático"
+                   Style="{StaticResource BaseLabelStyle}"/>
+        </Frame>
+
+        <Frame BackgroundColor="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}">
+            <Label Text="Frame 2 — También usa estilo implícito"
+                   TextColor="White"/>
+        </Frame>
+
+        <Frame BackgroundColor="{AppThemeBinding Light={StaticResource SecondaryLight}, Dark={StaticResource SecondaryDark}}">
+            <Label Text="Frame 3 — Todos heredan CornerRadius = 15"
+                   TextColor="White"/>
+        </Frame>
+    </StackLayout>
+</ContentPage>

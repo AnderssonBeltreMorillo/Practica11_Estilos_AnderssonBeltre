@@ -1,0 +1,116 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Practica11_Estilos_AnderssonBeltre.MainPage"
+             Title="Estilos y Temas"
+             BackgroundColor="{AppThemeBinding Light={StaticResource BackgroundLight}, Dark={StaticResource BackgroundDark}}">
+
+    <!-- PARTE 4: Estilo LOCAL (solo en esta página) -->
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <Style x:Key="HighlightLabelStyle" TargetType="Label">
+                <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}"/>
+                <Setter Property="TextColor" Value="White"/>
+                <Setter Property="Padding" Value="10"/>
+                <Setter Property="FontSize" Value="16"/>
+                <Setter Property="FontAttributes" Value="Bold"/>
+            </Style>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <StackLayout Padding="{StaticResource StandardPadding}"
+                     Spacing="{StaticResource StandardSpacing}">
+
+            <!-- Header -->
+            <Label Text="Estilos y Temas"
+                   Style="{StaticResource TitleStyle}"
+                   HorizontalOptions="Center"/>
+            <Label Text="Demostración de ResourceDictionary"
+                   Style="{StaticResource CaptionStyle}"
+                   HorizontalOptions="Center"/>
+
+            <!-- Label con estilo LOCAL -->
+            <Label Text="Este es un estilo LOCAL (solo en esta página)"
+                   Style="{StaticResource HighlightLabelStyle}"
+                   HorizontalTextAlignment="Center"
+                   Margin="0,10"/>
+
+            <!-- Card 1: Información del tema -->
+            <Frame Style="{StaticResource CardStyle}">
+                <StackLayout Spacing="10">
+                    <Label Text="Información del Tema"
+                           Style="{StaticResource SubtitleStyle}"/>
+                    <Label x:Name="ThemeLabel"
+                           Text="Tema actual: Light"
+                           Style="{StaticResource BaseLabelStyle}"/>
+                    <Button Text="Detectar Tema del Sistema"
+                            Style="{StaticResource PrimaryButtonStyle}"
+                            Clicked="OnDetectThemeClicked"/>
+                </StackLayout>
+            </Frame>
+
+            <!-- Card 2: Paleta de colores -->
+            <Frame Style="{StaticResource CardStyle}">
+                <StackLayout Spacing="10">
+                    <Label Text="Paleta de Colores"
+                           Style="{StaticResource SubtitleStyle}"/>
+                    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
+                        <Frame Grid.Column="0"
+                               BackgroundColor="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}"
+                               HeightRequest="60" Padding="0">
+                            <Label Text="Primary" TextColor="White"
+                                   HorizontalOptions="Center" VerticalOptions="Center"/>
+                        </Frame>
+                        <Frame Grid.Column="1"
+                               BackgroundColor="{AppThemeBinding Light={StaticResource SecondaryLight}, Dark={StaticResource SecondaryDark}}"
+                               HeightRequest="60" Padding="0">
+                            <Label Text="Secondary" TextColor="White"
+                                   HorizontalOptions="Center" VerticalOptions="Center"/>
+                        </Frame>
+                        <Frame Grid.Column="2"
+                               BackgroundColor="{AppThemeBinding Light={StaticResource SurfaceLight}, Dark={StaticResource SurfaceDark}}"
+                               HeightRequest="60" Padding="0">
+                            <Label Text="Surface"
+                                   Style="{StaticResource BaseLabelStyle}"
+                                   HorizontalOptions="Center" VerticalOptions="Center"/>
+                        </Frame>
+                    </Grid>
+                </StackLayout>
+            </Frame>
+
+            <!-- Card 3: Escalas Tipográficas -->
+            <Frame Style="{StaticResource CardStyle}">
+                <StackLayout Spacing="10">
+                    <Label Text="Escalas Tipográficas" Style="{StaticResource SubtitleStyle}"/>
+                    <Label Text="Título 24pt Bold" Style="{StaticResource TitleStyle}"/>
+                    <Label Text="Subtítulo 18pt Bold Primary" Style="{StaticResource SubtitleStyle}"/>
+                    <Label Text="Body 14pt Normal" Style="{StaticResource BaseLabelStyle}"/>
+                    <Label Text="Caption 12pt Secondary" Style="{StaticResource CaptionStyle}"/>
+                </StackLayout>
+            </Frame>
+
+            <!-- Card 4: Estilos de Botones -->
+            <Frame Style="{StaticResource CardStyle}">
+                <StackLayout Spacing="10">
+                    <Label Text="Estilos de Botones" Style="{StaticResource SubtitleStyle}"/>
+                    <Button Text="Botón Primario" Style="{StaticResource PrimaryButtonStyle}"/>
+                    <Button Text="Botón Secundario" Style="{StaticResource SecondaryButtonStyle}"/>
+                </StackLayout>
+            </Frame>
+
+            <!-- Card 5: Formulario de Ejemplo -->
+            <Frame Style="{StaticResource CardStyle}">
+                <StackLayout Spacing="10">
+                    <Label Text="Formulario de Ejemplo" Style="{StaticResource SubtitleStyle}"/>
+                    <Label Text="Nombre" Style="{StaticResource BaseLabelStyle}"/>
+                    <Entry Placeholder="Ingresa tu nombre" Style="{StaticResource StandardEntryStyle}"/>
+                    <Label Text="Email" Style="{StaticResource BaseLabelStyle}"/>
+                    <Entry Placeholder="correo@ejemplo.com" Keyboard="Email" Style="{StaticResource StandardEntryStyle}"/>
+                    <Button Text="Enviar" Style="{StaticResource PrimaryButtonStyle}"/>
+                </StackLayout>
+            </Frame>
+
+        </StackLayout>
+    </ScrollView>
+</ContentPage>
