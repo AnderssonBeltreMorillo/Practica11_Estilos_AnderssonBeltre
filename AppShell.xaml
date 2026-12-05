@@ -1,18 +1,4 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<Shell
-    x:Class="Practica11_Estilos_AnderssonBeltre.AppShell"
-    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:local="clr-namespace:Practica11_Estilos_AnderssonBeltre"
-    Title="Practica11_Estilos_AnderssonBeltre">
-
-    <ShellContent
-        Title="Home"
-        ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />
-
-</Shell>
-<?xml version="1.0" encoding="UTF-8" ?>
 <Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
        xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
        xmlns:local="clr-namespace:Practica11_Estilos_AnderssonBeltre"
